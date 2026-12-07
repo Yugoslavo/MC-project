@@ -1,0 +1,100 @@
+analog     R =  0.0: 2.0e+06 histories in    36 s, killed by roulette 0.000
+analog     R =  3.5: 2.0e+06 histories in    37 s, killed by roulette 0.000
+analog     R =  6.0: 2.0e+06 histories in    38 s, killed by roulette 0.000
+analog     R =  8.5: 2.0e+06 histories in    45 s, killed by roulette 0.000
+analog     R = 15.0: 2.0e+06 histories in    57 s, killed by roulette 0.000
+implicit   R =  0.0: 2.0e+06 histories in    44 s, killed by roulette 0.453
+implicit   R =  3.5: 2.0e+06 histories in    46 s, killed by roulette 0.457
+implicit   R =  6.0: 2.0e+06 histories in    48 s, killed by roulette 0.461
+implicit   R =  8.5: 2.0e+06 histories in    59 s, killed by roulette 0.468
+implicit   R = 15.0: 2.0e+06 histories in    92 s, killed by roulette 0.482
+correlated R =  0.0: 2.0e+06 histories in    40 s, killed by roulette 0.000
+correlated R =  3.5: 2.0e+06 histories in    42 s, killed by roulette 0.000
+correlated R =  6.0: 2.0e+06 histories in    43 s, killed by roulette 0.000
+correlated R =  8.5: 2.0e+06 histories in    48 s, killed by roulette 0.000
+correlated R = 15.0: 2.0e+06 histories in    62 s, killed by roulette 0.000
+both       R =  0.0: 2.0e+06 histories in    47 s, killed by roulette 0.452
+both       R =  3.5: 2.0e+06 histories in    50 s, killed by roulette 0.456
+both       R =  6.0: 2.0e+06 histories in    53 s, killed by roulette 0.461
+both       R =  8.5: 2.0e+06 histories in    63 s, killed by roulette 0.467
+both       R = 15.0: 2.0e+06 histories in    94 s, killed by roulette 0.482
+
+Task 2: efficiency of the variance-reduction techniques (per source neutron).
+FOM = 1/(rel^2 T); analog and implicit runs made here with the same N in the same session; gain = FOM ratio.
+z = (implicit - analog production run)/sqrt(err^2 + err_prod^2), |z| < 3 expected (unbiasedness).
+
+A. Implicit capture + Russian roulette vs analog
+     R quantity                                     analog       FOM               implicit       FOM   gain      z
+   0.0 Au capture (1a)               1.175e-05 +-  28.1%     0.352  8.832e-06 +-  17.5%     0.749   2.13  -0.04
+   0.0 counts at D (1b)              2.129e-06 +-  12.0%      1.93  2.409e-06 +-   9.5%      2.54   1.32   1.13
+   0.0 Fe54(n,g) (1c, 10 cm)         1.223e-04 +-   1.4%       135  1.232e-04 +-   1.1%       206   1.52   0.26
+   0.0 Fe54(n,g) (1c, last bin)      1.522e-06 +-   4.0%      17.2  1.737e-06 +-  11.1%      1.86   0.11   1.21
+   0.0 Fe56(n,p) (1c, 10 cm)         9.059e-05 +-   1.5%       117  8.956e-05 +-   1.5%       100   0.85   0.40
+   0.0 Fe56(n,p) (1c, last bin)      1.271e-06 +-   5.8%      8.26  1.077e-06 +-   6.1%      6.13   0.74  -0.05
+   0.0 Fe(n,g) total (1c, 10 cm)     2.164e-03 +-   1.5%       124  2.173e-03 +-   1.0%       209   1.69  -0.32
+   0.0 Fe(n,g) total (1c, last bin)  2.485e-05 +-   4.3%      15.4  2.396e-05 +-   2.7%      30.9   2.01  -0.43
+
+   3.5 Au capture (1a)               7.096e-05 +-   6.7%       6.1  6.906e-05 +-   5.7%       6.6   1.08  -1.48
+   3.5 counts at D (1b)              2.847e-06 +-  18.7%     0.782  2.052e-06 +-   9.1%      2.59   3.31   0.03
+   3.5 Fe54(n,g) (1c, 10 cm)         1.199e-04 +-   1.4%       142  1.212e-04 +-   1.0%       206   1.45  -0.45
+   3.5 Fe54(n,g) (1c, last bin)      1.477e-06 +-   4.4%      14.2  1.418e-06 +-   2.8%      26.6   1.87  -2.12
+   3.5 Fe56(n,p) (1c, 10 cm)         9.052e-05 +-   1.5%       115  9.090e-05 +-   1.5%      94.9   0.83   0.72
+   3.5 Fe56(n,p) (1c, last bin)      1.154e-06 +-   5.9%      7.75  1.174e-06 +-   6.3%      5.41   0.70   0.48
+   3.5 Fe(n,g) total (1c, 10 cm)     2.152e-03 +-   1.5%       125  2.169e-03 +-   1.1%       194   1.56  -0.03
+   3.5 Fe(n,g) total (1c, last bin)  2.593e-05 +-   6.7%      6.08  2.347e-05 +-   2.8%      27.1   4.45  -1.37
+
+   6.0 Au capture (1a)               1.726e-04 +-   4.1%      15.2  1.683e-04 +-   3.3%      18.6   1.22  -0.32
+   6.0 counts at D (1b)              1.998e-06 +-  12.3%      1.72  2.169e-06 +-   8.6%       2.8   1.63   0.03
+   6.0 Fe54(n,g) (1c, 10 cm)         1.218e-04 +-   1.4%       139  1.222e-04 +-   1.0%       193   1.39   0.77
+   6.0 Fe54(n,g) (1c, last bin)      1.608e-06 +-   5.6%      8.36  1.471e-06 +-   3.4%        18   2.15  -0.17
+   6.0 Fe56(n,p) (1c, 10 cm)         8.738e-05 +-   1.5%       114  9.263e-05 +-   1.5%      94.3   0.83   1.88
+   6.0 Fe56(n,p) (1c, last bin)      1.017e-06 +-   6.0%      7.18  1.095e-06 +-   5.2%      7.51   1.05  -0.34
+   6.0 Fe(n,g) total (1c, 10 cm)     2.175e-03 +-   1.4%       124  2.176e-03 +-   1.1%       185   1.49   0.80
+   6.0 Fe(n,g) total (1c, last bin)  2.372e-05 +-   4.3%      13.9  2.335e-05 +-   3.2%      19.7   1.41  -0.34
+
+   8.5 Au capture (1a)               1.923e-04 +-   4.1%      13.4  2.003e-04 +-   3.1%      17.2   1.28  -0.35
+   8.5 counts at D (1b)              1.971e-06 +-  12.2%      1.49  2.036e-06 +-   9.3%      1.96   1.32  -0.42
+   8.5 Fe54(n,g) (1c, 10 cm)         1.192e-04 +-   1.4%       114  1.211e-04 +-   1.1%       152   1.34   0.01
+   8.5 Fe54(n,g) (1c, last bin)      1.378e-06 +-   4.3%        12  1.547e-06 +-   5.7%       5.2   0.43   0.34
+   8.5 Fe56(n,p) (1c, 10 cm)         9.119e-05 +-   1.5%      97.4  8.895e-05 +-   1.5%      75.7   0.78  -0.31
+   8.5 Fe56(n,p) (1c, last bin)      1.124e-06 +-   5.9%      6.32  1.138e-06 +-   6.3%      4.28   0.68   0.12
+   8.5 Fe(n,g) total (1c, 10 cm)     2.141e-03 +-   1.5%       101  2.167e-03 +-   1.1%       148   1.46   0.65
+   8.5 Fe(n,g) total (1c, last bin)  2.374e-05 +-   5.5%      7.47  2.351e-05 +-   2.8%      22.3   2.98  -2.09
+
+  15.0 Au capture (1a)               1.336e-04 +-   4.9%      7.39  1.219e-04 +-   3.6%      8.57   1.16   0.52
+  15.0 counts at D (1b)              3.149e-06 +-  22.0%     0.362  1.862e-06 +-   9.0%      1.36   3.74  -1.88
+  15.0 Fe54(n,g) (1c, 10 cm)         1.183e-04 +-   1.4%      87.2  1.181e-04 +-   1.0%       102   1.17   0.07
+  15.0 Fe54(n,g) (1c, last bin)      1.483e-06 +-   4.2%        10  1.492e-06 +-   4.1%      6.46   0.65  -0.02
+  15.0 Fe56(n,p) (1c, 10 cm)         9.131e-05 +-   1.5%      72.8  8.902e-05 +-   1.5%      48.7   0.67  -0.39
+  15.0 Fe56(n,p) (1c, last bin)      1.284e-06 +-   6.4%      4.28  1.103e-06 +-   6.8%      2.35   0.55   0.48
+  15.0 Fe(n,g) total (1c, 10 cm)     2.092e-03 +-   1.5%      80.5  2.110e-03 +-   1.1%      97.4   1.21   0.22
+  15.0 Fe(n,g) total (1c, last bin)  2.429e-05 +-   4.6%      8.12  2.596e-05 +-   6.4%      2.68   0.33   0.83
+
+B. Correlated sampling: difference X(R) - X(no sphere), history by history
+   err_ind = error if the two runs were independent = sqrt(err_R^2 + err_0^2); gain = (err_ind/err_corr)^2
+  mode          R quantity                       difference   err_ind   gain       FOM z vs analog
+  correlated  3.5 Au capture (1a)     6.305e-05 +-   7.2%  4.55e-06   1.00      2.35       -0.73
+  correlated  3.5 counts at D (1b)    7.000e-09 +-1012.2%  3.40e-07  23.07   0.00012        0.33
+  correlated  6.0 Au capture (1a)     1.627e-04 +-   4.6%  7.44e-06   1.00      5.77        0.15
+  correlated  6.0 counts at D (1b)   -4.200e-08 +- 206.6%  3.37e-07  15.05   0.00283       -0.46
+  correlated  8.5 Au capture (1a)     1.927e-04 +-   4.0%  7.64e-06   1.00      7.24       -0.13
+  correlated  8.5 counts at D (1b)   -2.500e-09 +-4007.5%  3.40e-07  11.54  7.09e-06       -0.18
+  correlated 15.0 Au capture (1a)     1.099e-04 +-   5.5%  6.04e-06   1.00      3.25       -0.06
+  correlated 15.0 counts at D (1b)    2.500e-09 +-4012.0%  3.40e-07  11.51  6.09e-06       -0.84
+
+  both        3.5 Au capture (1a)     6.143e-05 +-   7.2%  4.43e-06   1.00      1.98       -1.08
+  both        3.5 counts at D (1b)    1.114e-08 +- 170.4%  2.40e-07 160.65   0.00354        0.38
+  both        6.0 Au capture (1a)     1.580e-04 +-   4.0%  6.29e-06   1.00      6.28       -0.49
+  both        6.0 counts at D (1b)    3.282e-07 +-  90.9%  3.81e-07   1.64    0.0121        0.74
+  both        8.5 Au capture (1a)     1.827e-04 +-   3.4%  6.19e-06   1.00      7.94       -1.56
+  both        8.5 counts at D (1b)   -9.819e-09 +- 383.0%  2.41e-07  40.99  0.000621       -0.23
+  both       15.0 Au capture (1a)     1.109e-04 +-   4.2%  4.67e-06   1.00      4.01        0.11
+  both       15.0 counts at D (1b)    8.770e-08 +-  73.4%  2.46e-07  14.60    0.0132       -0.52
+
+Histories killed by Russian roulette (fraction), and time per configuration [s]:
+  analog     R=0: 0.000, 36 s  R=3.5: 0.000, 37 s  R=6: 0.000, 38 s  R=8.5: 0.000, 45 s  R=15: 0.000, 57 s
+  implicit   R=0: 0.453, 44 s  R=3.5: 0.457, 46 s  R=6: 0.461, 48 s  R=8.5: 0.468, 59 s  R=15: 0.482, 92 s
+  correlated R=0: 0.000, 40 s  R=3.5: 0.000, 42 s  R=6: 0.000, 43 s  R=8.5: 0.000, 48 s  R=15: 0.000, 62 s
+  both       R=0: 0.452, 47 s  R=3.5: 0.456, 50 s  R=6: 0.461, 53 s  R=8.5: 0.467, 63 s  R=15: 0.482, 94 s
+
+written results/vr_summary.txt

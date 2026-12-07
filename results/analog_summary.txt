@@ -1,0 +1,30 @@
+Analog runs (no variance reduction). Per source neutron (and per unit length in z, A1).
+err = s/sqrt(N) over histories; batch = error from the spread of the 10 batch means; FOM = 1/(rel^2 T).
+
+R [cm]         N   T [s]   hist/s |        Au capture (1a)  batch     FOM |       counts at D (1b)  batch     FOM
+   0.0  1.00e+07   205.5    48656 | 8.9059e-06 +-  11.0%  10.3%   0.405 | 2.1037e-06 +-   6.8%   6.7%    1.07
+   3.5  1.00e+07   207.4    48205 | 7.5722e-05 +-   2.8%   2.8%       6 | 2.0460e-06 +-   5.5%   4.0%    1.62
+   6.0  1.00e+07   221.8    45094 | 1.7038e-04 +-   1.9%   1.8%    12.8 | 2.1635e-06 +-   6.7%   7.1%       1
+   8.5  1.00e+07   248.9    40170 | 2.0275e-04 +-   1.7%   1.5%      14 | 2.1479e-06 +-   8.7%   9.3%    0.53
+  15.0  1.00e+07   301.6    33159 | 1.1924e-04 +-   2.2%   2.4%     6.8 | 2.3130e-06 +-   7.4%   5.1%   0.598
+
+Counts at D by band (entries per source neutron, x efficiency = contribution to the counts):
+  R =  0.0  E<0.125 eV: 1.000e-07 +- 100% (counts 9.00e-08); 0.125-10 eV: 1.200e-05 +- 9% (counts 1.20e-06); >10 eV: 8.137e-04 +- 1% (counts 8.14e-07)
+  R =  3.5  E<0.125 eV: 0.000e+00 +- inf% (counts 0.00e+00); 0.125-10 eV: 1.240e-05 +- 9% (counts 1.24e-06); >10 eV: 8.060e-04 +- 1% (counts 8.06e-07)
+  R =  6.0  E<0.125 eV: 1.000e-07 +- 100% (counts 9.00e-08); 0.125-10 eV: 1.290e-05 +- 9% (counts 1.29e-06); >10 eV: 7.835e-04 +- 1% (counts 7.83e-07)
+  R =  8.5  E<0.125 eV: 3.000e-07 +- 58% (counts 2.70e-07); 0.125-10 eV: 1.060e-05 +- 10% (counts 1.06e-06); >10 eV: 8.179e-04 +- 1% (counts 8.18e-07)
+  R = 15.0  E<0.125 eV: 2.000e-07 +- 71% (counts 1.80e-07); 0.125-10 eV: 1.340e-05 +- 9% (counts 1.34e-06); >10 eV: 7.930e-04 +- 1% (counts 7.93e-07)
+
+Iron activation (1c), total over the 10 cm (reactions per source neutron), and the deepest bin:
+  R =  0.0  Fe54(n,g) 1.228e-04 +- 0.6% (last bin +- 2%); Fe58(n,g) 6.618e-06 +- 1.4% (last bin +- 8%); Fe54(n,p) 1.829e-04 +- 0.3% (last bin +- 1%); Fe56(n,p) 8.896e-05 +- 0.7% (last bin +- 3%); Fe(n,g) total 2.182e-03 +- 0.7% (last bin +- 2%)
+  R =  3.5  Fe54(n,g) 1.218e-04 +- 0.6% (last bin +- 2%); Fe58(n,g) 6.577e-06 +- 1.4% (last bin +- 8%); Fe54(n,p) 1.845e-04 +- 0.3% (last bin +- 1%); Fe56(n,p) 8.981e-05 +- 0.7% (last bin +- 3%); Fe(n,g) total 2.170e-03 +- 0.7% (last bin +- 2%)
+  R =  6.0  Fe54(n,g) 1.211e-04 +- 0.6% (last bin +- 2%); Fe58(n,g) 6.523e-06 +- 1.4% (last bin +- 9%); Fe54(n,p) 1.849e-04 +- 0.3% (last bin +- 1%); Fe56(n,p) 8.981e-05 +- 0.7% (last bin +- 3%); Fe(n,g) total 2.154e-03 +- 0.7% (last bin +- 2%)
+  R =  8.5  Fe54(n,g) 1.211e-04 +- 0.6% (last bin +- 2%); Fe58(n,g) 6.528e-06 +- 1.4% (last bin +- 11%); Fe54(n,p) 1.841e-04 +- 0.3% (last bin +- 1%); Fe56(n,p) 8.940e-05 +- 0.7% (last bin +- 3%); Fe(n,g) total 2.150e-03 +- 0.7% (last bin +- 3%)
+  R = 15.0  Fe54(n,g) 1.180e-04 +- 0.6% (last bin +- 2%); Fe58(n,g) 6.343e-06 +- 1.5% (last bin +- 9%); Fe54(n,p) 1.842e-04 +- 0.3% (last bin +- 1%); Fe56(n,p) 8.959e-05 +- 0.7% (last bin +- 3%); Fe(n,g) total 2.104e-03 +- 0.7% (last bin +- 3%)
+
+Generic: fraction absorbed / leaked, collisions per history:
+  R =  0.0  absorbed 0.4616, leaked 0.5384, 10.12 collisions per history
+  R =  3.5  absorbed 0.4651, leaked 0.5349, 10.31 collisions per history
+  R =  6.0  absorbed 0.4703, leaked 0.5297, 11.26 collisions per history
+  R =  8.5  absorbed 0.4763, leaked 0.5237, 12.85 collisions per history
+  R = 15.0  absorbed 0.4910, leaked 0.5090, 17.68 collisions per history

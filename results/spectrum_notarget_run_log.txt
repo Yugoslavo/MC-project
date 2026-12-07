@@ -1,0 +1,5 @@
+R = 0: 1.0e+07 histories without target in 303 s, written results/npz/spectrum_noT_R0.npz
+R = 3.5: 1.0e+07 histories without target in 371 s, written results/npz/spectrum_noT_R3.5.npz
+R = 6: 1.0e+07 histories without target in 330 s, written results/npz/spectrum_noT_R6.npz
+R = 8.5: 1.0e+07 histories without target in 357 s, written results/npz/spectrum_noT_R8.5.npz
+R = 15: 1.0e+07 histories without target in 446 s, written results/npz/spectrum_noT_R15.npz
