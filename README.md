@@ -24,7 +24,7 @@ data/      nuclear data (not versioned, see data/README.md)
 | `transport.py` | history loop: analog, implicit capture + Russian roulette, correlated sampling |
 | `run_analog.py` | tasks 1a, 1b, 1c and the spectrum with the target (analog, 10^7 histories per configuration) |
 | `run_vr.py` | task 2: implicit capture and correlated sampling against analog, FOM and gains |
-| `run_spectrum.py` | item 9: spectrum at the target position without the sample |
+| `run_spectrum.py` | spectrum diagnostic: spectrum at the target position without the sample |
 | `plots.py` | figures of `results/figures/` |
 
 ## Running

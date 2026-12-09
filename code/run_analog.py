@@ -1,5 +1,5 @@
 """
-Production runs of the analog game (no variance reduction): tasks 1a, 1b, 1c and the spectrum of item 9, for the
+Production runs of the analog game (no variance reduction): tasks 1a, 1b, 1c and the spectrum diagnostic, for the
 5 configurations (no sphere + the 4 cylinders of set2). These results are
   - the answers to the tasks (each reaches the 15 % target without variance reduction, review 2026-11-30 §3),
   - the unbiased reference that the variance-reduction runs (run_vr.py) must reproduce,

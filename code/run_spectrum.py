@@ -1,5 +1,5 @@
 """
-Item 9 "without the sample": spectrum in the hollow with the Au target replaced by vacuum (r_T = 0), for the
+Spectrum diagnostic "without the sample": spectrum in the hollow with the Au target replaced by vacuum (r_T = 0), for the
 5 configurations, compared with the production spectrum of run_analog.py (target in place).
 Same N, batches and seeds as run_analog.py (configuration k, batch b: seed SEED0 + 1000 k + b), so every history is
 identical to its production twin until it first reaches the target position: the two spectra are positively
@@ -68,7 +68,7 @@ def band_flux(phi, err, lo, hi):
 def report():
     import matplotlib.pyplot as plt
     import plots as pl
-    L = ["Item 9: spectrum in the hollow WITHOUT the sample (Au target replaced by vacuum) vs WITH it (production run).",
+    L = ["Spectrum diagnostic: spectrum in the hollow WITHOUT the sample (Au target replaced by vacuum) vs WITH it (production run).",
          "Integrated flux per band [cm^-1 per source neutron, per unit length in z]; ratio = with target / without.",
          "Same seeds as the production runs (correlated): the ratio error (independent formula) is conservative.", ""]
     L.append(f"{'R [cm]':>6} {'N':>8} | " + " | ".join(f"{b[0]:>34}" for b in BANDS))
@@ -124,7 +124,7 @@ def report():
     a2.set_ylim(0.85, 1.1)
     a2.set_ylabel("with target / without target")
     a2.set_title("(b) flux depression caused by the Au target (bins with rel. err < 30 %)", fontsize=9)
-    fig.suptitle(f"Item 9: spectrum at the target position without the sample, N = {int(dn['N']):.0e} per configuration",
+    fig.suptitle(f"Spectrum diagnostic: spectrum at the target position without the sample, N = {int(dn['N']):.0e} per configuration",
                  fontsize=10)
     pl.save(fig, "fig3b_spectrum_notarget")
 

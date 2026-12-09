@@ -1,4 +1,4 @@
-Item 9: spectrum in the hollow WITHOUT the sample (Au target replaced by vacuum) vs WITH it (production run).
+Spectrum diagnostic: spectrum in the hollow WITHOUT the sample (Au target replaced by vacuum) vs WITH it (production run).
 Integrated flux per band [cm^-1 per source neutron, per unit length in z]; ratio = with target / without.
 Same seeds as the production runs (correlated): the ratio error (independent formula) is conservative.
 

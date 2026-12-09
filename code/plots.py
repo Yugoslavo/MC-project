@@ -2,7 +2,7 @@
 Figures of the report, all with error bars (1 standard error), from the result files of run_analog.py and run_vr.py.
   fig1_capture     task 1a  Au capture in the target vs the outer radius R of the Bonner cylinder
   fig2_iron        task 1c  activation profile of the iron vs depth (5 reactions, no sphere) + effect of the spheres
-  fig3_spectrum    item 9   flux per unit lethargy in the hollow around the target, no sphere vs the 4 spheres
+  fig3_spectrum    spectrum diagnostic: flux per unit lethargy in the hollow around the target, no sphere vs the 4 spheres
   fig4_detector    task 1b  counts at D per energy band (no sphere vs R = 15) + the difference R - no sphere
   fig5_efficiency  task 2   FOM gain of implicit capture, variance gain of correlated sampling
 Figures 4b and 5 need run_vr.py; they are skipped (with a message) if its files are missing.
@@ -115,7 +115,7 @@ def fig_iron(A):
     save(fig, "fig2_iron")
 
 
-# ------------------------------- item 9 -------------------------------------------------------
+# ------------------------------- spectrum diagnostic ------------------------------------------
 def fig_spectrum(A):
     edges = tl.SPEC_EDGES
     fig, ax = plt.subplots(figsize=(7.2, 4.0))
@@ -138,7 +138,7 @@ def fig_spectrum(A):
     ax.set_ylim(top * 1e-4, top * 3)                            # 4 decades below the highest bin
     ax.set_xlabel("neutron energy E [eV]")
     ax.set_ylabel(r"flux per unit lethargy $E\,\phi(E)$ [cm$^{-1}$ per source neutron]")
-    ax.set_title(f"Item 9: spectrum in the hollow around the target (r < {g.R_IN:g} cm), "
+    ax.set_title(f"Spectrum diagnostic: spectrum in the hollow around the target (r < {g.R_IN:g} cm), "
                  f"10 bins/decade, N = {int(A[0.0]['N']):.0e}", fontsize=9)
     ax.legend(fontsize=7, loc="upper center", ncol=2)
     save(fig, "fig3_spectrum")
