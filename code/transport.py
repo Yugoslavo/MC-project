@@ -1,31 +1,3 @@
-"""
-Transport of neutron histories (MC Ch4 p.13-16), analog or with the two
-variance-reduction techniques, each behind a switch:
-  implicit=True    implicit capture (survival biasing) [MC Ch4 p.45]: no absorption is sampled; at each collision the
-                   expected absorption W Sa/St is scored and W <- W Ss/St; then Russian roulette [MC Ch4 p.18]:
-                   if W < W0, the neutron survives with probability W0 and weight W/W0, otherwise it is killed.
-  correlated=True  correlated sampling [MC Ch2 p.12-14]: history i starts from seed seed0 + i, so it uses the same
-                   random numbers in every configuration (differences between configurations get a smaller variance).
-  load_tables()            -> MATS, REG_MAT, LEV, ACT_E, ACT  (cross sections for numba, region -> material,
-                              inelastic levels, iron activation table of tallies.py)
-  history(R_sph, r_T, ...) -> fate (ABSORBED, LEAKED, KILLED); adds the scores of this history to h[region, quantity]
-                              (generic) and to t (task tallies, tallies.py)
-  run(n, R_sph, r_T, ...)  -> sums of the task tallies and of their squares over n histories, the same for the
-                              generic scores, fate counts
-  stats(S1, S2, n)         -> mean per source neutron and its standard error s/sqrt(n) [MC Ch1 p.9-13]
-Walk across regions [MC Ch4 p.15, "general case"]: one optical length tau = -ln xi is spent region by region;
-in vacuum the neutron goes straight to the next surface. After a surface the point is pushed EPS further, so that
-geometry.region() finds the region on the other side.
-Statistical weight W: 1 in the analog game, lowered by implicit capture; every score (generic and task) is W-weighted.
-Scores per region (generic; the task tallies are in tallies.py):
-  TRACK  track length l [cm]                  track-length estimator of the integrated flux [MC Ch4 p.19-20]
-  RT     Sigma_t * l                          } same mean as COLL: the number of collisions
-  COLL   number of collisions                 }
-  RA     Sigma_a * l (a = capture+charged+other) } same mean as ABS: the number of absorptions
-  ABS    number of absorptions                }
-Below the first table point (1e-5 eV): absorption ~ 1/v, scattering constant.
-Run:  python transport.py   (validation)
-"""
 import time
 
 import numpy as np

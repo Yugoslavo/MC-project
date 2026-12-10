@@ -1,11 +1,3 @@
-"""
-Source: Am-Be, chi(E) = 0.00398 sinh(5.1 sqrt(E)) exp(-E/0.7)  (E in MeV)  (A5, A15).
-  sample_source(E_tab, F_tab) -> (x, y, u, v, w, E):  position S, 3D isotropic direction, energy [eV]
-Energy: inversion of the tabulated CDF F(E) [MC Ch1 p.6-8], E in [0, 20 MeV], renormalised (A15).
-Direction: mu = 2 xi1 - 1, phi = 2 pi xi2 [MC Ch1 p.7]; u, v in-plane, w along z.
-Random numbers: numba's generator (seed with seed(s)).
-Run:  python source.py   (validation: mean energy, isotropy, 25/25/50 split from S -> results/source_spectrum.png)
-"""
 import numpy as np
 from numba import njit
 

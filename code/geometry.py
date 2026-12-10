@@ -1,12 +1,3 @@
-"""
-2D z-invariant geometry (A1; regions built from simple surfaces).
-  region(x, y, R_sph, r_T)      -> region id of the point (cm, origin at the target T)
-  distance(x, y, u, v, R_sph, r_T) -> distance along the 3D direction (u, v, w) to the next surface
-Using the 3D direction cosines u, v directly gives the 3D path length (x + t u = c), so no
-1/sqrt(u^2+v^2) conversion is needed. R_sph = 0: no Bonner cylinder.
-A10: 1 mm Cd lines the whole cavity, hatch included, inside the 10 cm.
-Run:  python geometry.py   (validation: area check, ray check, region map -> ../results/geometry_map.png)
-"""
 import numpy as np
 from numba import njit
 

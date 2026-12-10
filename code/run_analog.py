@@ -1,15 +1,3 @@
-"""
-Production runs of the analog game (no variance reduction): tasks 1a, 1b, 1c and the spectrum diagnostic, for the
-5 configurations (no sphere + the 4 cylinders of set2). These results are
-  - the answers to the tasks (each reaches the 15 % target without variance reduction, review 2026-11-30 §3),
-  - the unbiased reference that the variance-reduction runs (run_vr.py) must reproduce,
-  - the analog FOM = 1 / (rel^2 T) of task 2  [MC Ch1 p.15, Ch4 p.24].
-Each configuration is run in NB batches of N/NB histories. The error is the usual s/sqrt(N) over histories
-[MC Ch1 p.9-13]; the spread of the batch means gives a second, independent error estimate: if the two disagree,
-the history error is not reliable yet (heavy-tailed scores, e.g. the counts at D).
-Output: results/npz/analog_R<R>.npz (one per configuration) and results/analog_summary.txt.
-Run:  python run_analog.py [N]      (N histories per configuration, default 1e7; e.g. python run_analog.py 1e5)
-"""
 import sys
 import time
 from pathlib import Path

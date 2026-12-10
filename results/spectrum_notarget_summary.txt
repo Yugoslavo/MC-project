@@ -1,6 +1,6 @@
 Spectrum diagnostic: spectrum in the hollow WITHOUT the sample (Au target replaced by vacuum) vs WITH it (production run).
 Integrated flux per band [cm^-1 per source neutron, per unit length in z]; ratio = with target / without.
-Same seeds as the production runs (correlated): the ratio error (independent formula) is conservative.
+Ratio error: bin errors added in quadrature, the two runs (same seeds) treated as independent: approximate.
 
 R [cm]        N |             E < 0.125 eV (thermal) |           0.125-10 eV (epithermal) |   bin around 4.9 eV (Au resonance) |                     > 10 eV (fast)
    0.0  1.0e+07 | 0.000e+00 (empty with or without target)    | 2.578e-04 +- 1.6%  ratio 0.992+-0.023 | 2.394e-05 +- 5.7%  ratio 0.959+-0.076 | 9.116e-03 +- 0.4%  ratio 0.999+-0.006

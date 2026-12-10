@@ -1,19 +1,3 @@
-"""
-Collision physics of the analog game (A4, A13, A16, A17).
-  sample_tau()  -> optical length to the next collision, tau = -ln(xi)  [MC Ch4 p.15]
-  collide(E, u, v, w, S, awr, ids, LEV) -> (i, x, E', u', v', w')
-      S   = Sigma_nuc of the material at E, shape (nuclides, 5)   (materials.py)
-      i   = nuclide chosen (row of S), x = reaction: 0 elastic, 1 inelastic, 2 capture, 3 charged, 4 other
-      x >= 2: absorbed, the history ends (A17: "other" counted as absorption); E, u, v, w are returned unchanged.
-Kinematics: isotropic in the CM (A4) [NR Ch7 p.7-9]. Every scattering = "the neutron leaves the CM with
-kinetic energy e_out, in an isotropic direction", then back to the lab (cm_to_lab):
-  elastic       e_out = (A/(A+1))^2 E
-  level (51-90) e_out = (A/(A+1))^2 (E + (A+1)/A Q)
-  continuum 91  e_out from an evaporation spectrum (A13)
-  elastic below E_FG = 400 kT: free-gas target motion (A16).
-Units: E in eV, neutron mass = 1, so a speed is sqrt(2E).
-Run:  python physics.py   (validation)
-"""
 import numpy as np
 from numba import njit
 from numba.typed.typedlist import List      # direct path: Pylance cannot resolve numba.typed's lazy "List"

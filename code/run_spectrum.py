@@ -1,14 +1,3 @@
-"""
-Spectrum diagnostic "without the sample": spectrum in the hollow with the Au target replaced by vacuum (r_T = 0), for the
-5 configurations, compared with the production spectrum of run_analog.py (target in place).
-Same N, batches and seeds as run_analog.py (configuration k, batch b: seed SEED0 + 1000 k + b), so every history is
-identical to its production twin until it first reaches the target position: the two spectra are positively
-correlated, and the independent-run error used for the ratio is conservative.
-Without the target the scoring zone is the full disc r < R_IN (area pi R_IN^2) instead of the ring R_T < r < R_IN.
-Output: results/npz/spectrum_noT_R<R>.npz, results/spectrum_notarget_summary.txt, results/figures/fig3b_spectrum_notarget.*
-Run:  python run_spectrum.py run <k> [N]   (configuration k = 0..4, default N = 1e7; one process per configuration)
-      python run_spectrum.py report        (summary + figure, once the 5 runs exist)
-"""
 import sys
 import time
 
@@ -70,7 +59,7 @@ def report():
     import plots as pl
     L = ["Spectrum diagnostic: spectrum in the hollow WITHOUT the sample (Au target replaced by vacuum) vs WITH it (production run).",
          "Integrated flux per band [cm^-1 per source neutron, per unit length in z]; ratio = with target / without.",
-         "Same seeds as the production runs (correlated): the ratio error (independent formula) is conservative.", ""]
+         "Ratio error: bin errors added in quadrature, the two runs (same seeds) treated as independent: approximate.", ""]
     L.append(f"{'R [cm]':>6} {'N':>8} | " + " | ".join(f"{b[0]:>34}" for b in BANDS))
     res = {}
     for R in g.SPHERES:
@@ -95,7 +84,7 @@ def report():
     (ra.RESULTS / "spectrum_notarget_summary.txt").write_text(text + "\n", encoding="utf-8")
 
     edges = tl.SPEC_EDGES
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 3.9), gridspec_kw={"width_ratios": [1.3, 1]})
+    fig, a1 = plt.subplots(figsize=(6.4, 3.9))         # spectrum only: the with/without ratios are in the summary
     top = 0.0
     for R in g.SPHERES:
         pn, en, pt, et = res[R]
@@ -105,27 +94,17 @@ def report():
                   label=pl.conf_label(R))
         a1.fill_between(edges[:-1], np.where(pos, np.maximum(pn - en, pn * 1e-3), np.nan),
                         np.where(pos, pn + en, np.nan), step="post", color=pl.CONF_COLOR[R], alpha=0.18, lw=0)
-        both = (pn > 0) & (pt > 0) & (en < 0.3 * pn)         # ratio only where the no-target bin is meaningful
-        r = np.where(both, pt / np.where(pn > 0, pn, 1.0), np.nan)
-        a2.stairs(r, edges, color=pl.CONF_COLOR[R], ls=pl.CONF_STYLE[R], lw=1.2, label=pl.conf_label(R),
-                  baseline=None)                                # no vertical line down to 0 at the ends
-    for ax in (a1, a2):
-        for E in (0.125, 4.9, 10.0):
-            ax.axvline(E, color=pl.INK2, lw=0.7, ls=":")
-        ax.set_xscale("log")
-        ax.set_xlim(1e-4, 2e7)
-        ax.set_xlabel("neutron energy E [eV]")
+    for E in (0.125, 4.9, 10.0):
+        a1.axvline(E, color=pl.INK2, lw=0.7, ls=":")
+    a1.set_xscale("log")
+    a1.set_xlim(1e-4, 2e7)
+    a1.set_xlabel("neutron energy E [eV]")
     a1.set_yscale("log")
     a1.set_ylim(top * 1e-4, top * 3)
     a1.set_ylabel(r"$E\,\phi(E)$ [cm$^{-1}$ per source neutron]")
-    a1.set_title(f"(a) without the sample (r < {g.R_IN:g} cm, target = vacuum)", fontsize=9)
     a1.legend(fontsize=7, loc="upper center", ncol=2)
-    a2.axhline(1.0, color=pl.INK2, lw=0.8)
-    a2.set_ylim(0.85, 1.1)
-    a2.set_ylabel("with target / without target")
-    a2.set_title("(b) flux depression caused by the Au target (bins with rel. err < 30 %)", fontsize=9)
-    fig.suptitle(f"Spectrum diagnostic: spectrum at the target position without the sample, N = {int(dn['N']):.0e} per configuration",
-                 fontsize=10)
+    a1.set_title(f"Spectrum at the target position without the sample (r < {g.R_IN:g} cm, target = vacuum), "
+                 f"N = {int(dn['N']):.0e} per configuration", fontsize=9)
     pl.save(fig, "fig3b_spectrum_notarget")
 
 

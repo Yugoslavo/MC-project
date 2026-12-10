@@ -1,16 +1,3 @@
-"""
-Figures of the report, all with error bars (1 standard error), from the result files of run_analog.py and run_vr.py.
-  fig1_capture     task 1a  Au capture in the target vs the outer radius R of the Bonner cylinder
-  fig2_iron        task 1c  activation profile of the iron vs depth (5 reactions, no sphere) + effect of the spheres
-  fig3_spectrum    spectrum diagnostic: flux per unit lethargy in the hollow around the target, no sphere vs the 4 spheres
-  fig4_detector    task 1b  counts at D per energy band (no sphere vs R = 15) + the difference R - no sphere
-  fig5_efficiency  task 2   FOM gain of implicit capture, variance gain of correlated sampling
-Figures 4b and 5 need run_vr.py; they are skipped (with a message) if its files are missing.
-Colours: validated categorical palette (dataviz skill, light mode), fixed per entity (a configuration keeps its
-colour in every figure); every series also has its own marker or line style, and a legend (colour is never alone).
-Output: results/figures/<name>.pdf (for the LaTeX report) and .png (quick look).
-Run:  python plots.py
-"""
 from pathlib import Path
 
 import matplotlib

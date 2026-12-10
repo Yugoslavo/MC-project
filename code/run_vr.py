@@ -1,20 +1,3 @@
-"""
-Variance-reduction runs and their efficiency (task 2), with the two techniques chosen:
-  implicit capture + Russian roulette [MC Ch4 p.45, p.18]   and   correlated sampling [MC Ch2 p.12-14].
-Three modes, each on the 5 configurations (R = 0, 3.5, 6, 8.5, 15 cm):
-  analog       no VR, same N, same session   -> reference FOM measured in the same machine conditions
-  implicit     implicit capture alone        -> FOM of each task quantity vs the analog runs (run_analog.py), and the
-                                                 unbiasedness check z = (mean_VR - mean_analog) / sqrt(err_VR^2 + err_an^2)
-  correlated   correlated sampling (analog)  -> differences "sphere - no sphere" history by history, and the variance
-                                                 gain over independent runs
-Why differences: task 1b compares the counts at D without the sphere and with the largest one; independent runs
-cannot resolve that difference (review 2026-11-30 §3). Correlated sampling makes the two estimates positively
-correlated, Var(X_R - X_0) = Var X_R + Var X_0 - 2 cov(X_R, X_0)  [MC Ch2 p.12-14].
-FOM = 1 / (rel^2 T)  [MC Ch1 p.15, Ch4 p.24]; for a difference, T = time of both runs.
-Needs the analog results (python run_analog.py first).
-Output: results/npz/vr_<mode>_R<R>.npz, results/npz/vr_differences.npz and results/vr_summary.txt.
-Run:  python run_vr.py [N]      (N histories per configuration and mode, default 2e6; e.g. python run_vr.py 1e5)
-"""
 import sys
 import time
 from pathlib import Path
