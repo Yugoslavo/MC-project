@@ -1,4 +1,4 @@
-# Monte Carlo simulation of a neutron cavity with Bonner cylinders
+# Monte Carlo simulation with Bonner cylinders
 
 MATH-H410 Monte Carlo methods, ULB, academic year 2026-2027. Project code and results.
 Assigned data: source2 (Am-Be), sphere set2 (outer diameters 7, 12, 17, 30 cm), target2 (Au-197).
